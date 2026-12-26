@@ -1223,6 +1223,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#giving-memory-back" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Giving memory back
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#the-full-decision" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1437,6 +1448,17 @@
   
     <nav class="md-nav" aria-label="When a tier runs out">
       <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#giving-memory-back" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Giving memory back
+      </span>
+    </span>
+  </a>
+  
+</li>
         
           <li class="md-nav__item">
   <a href="#the-full-decision" class="md-nav__link">
@@ -1715,13 +1737,27 @@ the block of memory that a group of chunks was allocated in.</p>
 <p class="fae-pool-key" aria-hidden="true"><span class="fae-chunks"><i class="used"></i></span> in use <span class="fae-chunks"><i></i></span> free</p>
 </div>
 
-<ul>
-<li><strong>Growth</strong> is one <code>malloc()</code> of 256 KiB, whatever the tier. The request that triggered it
-  is served from the new slab and does not wait for a chunk to come back.</li>
-<li><strong>Trimming</strong> runs on the event loop, at most every 60 seconds. A loop with nothing to do
-  sleeps, and then trims when it next wakes up.</li>
-<li><strong>A growth slab is freed only as a whole.</strong> One chunk still in use keeps all 256 KiB.</li>
-</ul>
+<p><strong>Growth</strong> is one <code>malloc()</code> of 256 KiB, whatever the tier. The request that triggered it
+is served from the new slab and does not wait for a chunk to come back.</p>
+<h3 id="giving-memory-back">Giving memory back<a class="headerlink" href="#giving-memory-back" title="Permanent link">&para;</a></h3>
+<p>After a burst, a tier can hold far more chunks than it normally needs. <strong>Trimming</strong> frees
+the growth slabs that are no longer used. The chunks from <code>initial_count</code> are never
+trimmed; they stay until <code>fae_destroy()</code>.</p>
+<p>Without trimming, a single burst would keep the process large until it exits. The unused
+memory would also count towards <code>max_bytes</code> and leave less room for the other tiers.</p>
+<p><strong>When it happens.</strong> The event loop trims when at least 60 seconds have passed since the
+last time. It can only check while it is awake, and with no traffic it sleeps. After a
+burst followed by silence, the memory is therefore kept until something wakes the loop,
+such as a new request. The pool also trims at once if a tier needs to grow but <code>max_bytes</code>
+is in the way.</p>
+<p><strong>What can be freed.</strong> A growth slab is one <code>malloc()</code> of 256 KiB, cut into chunks. C can
+only free all of it, never a part, so every chunk in the slab must be free at the same
+time. For the <code>64k</code> tier, with 4 chunks per slab:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>[free] [free] [free] [free]    the slab can be freed
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>[free] [USED] [free] [free]    the slab must stay
+</span></code></pre></div>
+<p>The free chunks in a slab that must stay are not wasted: new requests can still use them.
+The slab is freed by a later trim, once all its chunks are free.</p>
 <h3 id="the-full-decision">The full decision<a class="headerlink" href="#the-full-decision" title="Permanent link">&para;</a></h3>
 <pre class="mermaid"><code>flowchart TD
     A["Buffer needed"] --&gt; B["Pick the smallest tier that fits"]
@@ -1771,7 +1807,7 @@ returns <code>NULL</code>.</p>
 <p>The defaults suit most programs, since a tier that is too small grows by itself.</p>
 <p><strong><code>initial_count</code></strong>: raise it for a tier that keeps growing in normal operation. The INFO
 log shows each growth:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>pool_tier_expand(): Tier 4096 expanded by 64 chunks (262144 bytes total)
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>pool_tier_expand(): Tier 4096 expanded by 64 chunks (262144 bytes total)
 </span></code></pre></div>
 <p>Lower it to use less memory from the start. The minimum is 1.</p>
 <p><strong><code>max_bytes</code></strong>: allow for the largest responses arriving at the same time. While FAE
