@@ -1616,6 +1616,11 @@ for example <code>./build/wire_test</code>.</p>
 <td>Fixes that need no IMS peer: deadline rules, status in callbacks, destroy from a callback, pool limits, SIGPIPE, socket handles and more.</td>
 </tr>
 <tr>
+<td><code>PoolTests</code></td>
+<td><code>pool_test</code></td>
+<td>The memory pool on its own: usage counters, misuse checks (Debug, not on Windows) and several threads sharing one small pool.</td>
+</tr>
+<tr>
 <td><code>ImsPoolTests</code></td>
 <td><code>ims_pool_test</code></td>
 <td>The connection pool growing and shrinking under load.</td>
@@ -1725,7 +1730,7 @@ on Windows.</p>
 cannot prove that a real IMS Connect behaves the same way.</p>
 </div>
 <h2 id="continuous-integration">Continuous integration<a class="headerlink" href="#continuous-integration" title="Permanent link">&para;</a></h2>
-<p>Every push and pull request to <code>main</code> runs four jobs on GitHub Actions:</p>
+<p>Every push and pull request to <code>main</code> runs five jobs on GitHub Actions:</p>
 <table>
 <thead>
 <tr>
@@ -1745,6 +1750,10 @@ cannot prove that a real IMS Connect behaves the same way.</p>
 <tr>
 <td>ASan + UBSan</td>
 <td>Linux, Clang with AddressSanitizer and UndefinedBehaviorSanitizer</td>
+</tr>
+<tr>
+<td>TSan</td>
+<td>Linux, GCC with ThreadSanitizer, all CTest tests</td>
 </tr>
 <tr>
 <td>Python bindings</td>

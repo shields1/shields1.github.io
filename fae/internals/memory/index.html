@@ -1271,6 +1271,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#catching-misuse" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Catching misuse
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1492,6 +1503,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Choosing values
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#catching-misuse" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Catching misuse
       </span>
     </span>
   </a>
@@ -1810,11 +1832,26 @@ log shows each growth:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>pool_tier_expand(): Tier 4096 expanded by 64 chunks (262144 bytes total)
 </span></code></pre></div>
 <p>Lower it to use less memory from the start. The minimum is 1.</p>
+<p>To pick a number, run your peak load and stop FAE. <code>fae_destroy()</code> logs the most chunks each
+tier had in use at the same time, at INFO:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>pool_destroy(): Tier 4096 peaked at 150 chunks in use (initial count 128)
+</span></code></pre></div>
+<p>Set <code>initial_count</code> to the peak plus some headroom. Code inside FAE can read the same numbers
+while it runs with <code>pool_get_stats()</code>.</p>
 <p><strong><code>max_bytes</code></strong>: allow for the largest responses arriving at the same time. While FAE
 extracts the data from a response, it holds both the received message and the extracted copy,
 so count each one twice. The chunks are held until your callback has returned, so a slow
 consumer needs more memory. So does a long request queue: every queued request holds its
 payload copy.</p>
+<h2 id="catching-misuse">Catching misuse<a class="headerlink" href="#catching-misuse" title="Permanent link">&para;</a></h2>
+<p>A chunk that is freed twice, or with a size from another tier, corrupts the pool without any
+sign of it. Debug builds check every <code>pool_alloc()</code> and <code>pool_free()</code>, and abort with a
+message on stderr and in the log:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>FAE pool misuse: double free (chunk 0x5581c0de1200, size 100)
+</span></code></pre></div>
+<p>The checks search the tier's slabs on every call, so other build types leave them out. Turn
+them on there with <code>cmake -DFAE_POOL_CHECKS=ON</code>. <code>CMAKE_BUILD_TYPE</code> defaults to <code>Debug</code>, so
+set it to <code>Release</code> for production.</p>
 <p>See <a href="../../configuration/#memory-the-buffer-pool">Configuration</a> for the accepted ranges, and
 <a href="../threads-and-ownership/#ownership">Threads and ownership</a> for who owns a buffer when.</p>
 

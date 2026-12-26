@@ -1703,7 +1703,8 @@ fit is closed and the connect fails.</p>
 </div>
 </div>
 </div>
-<p>The build type defaults to <code>Debug</code>. Pass <code>-DCMAKE_BUILD_TYPE=Release</code> for an optimised build.</p>
+<p>The build type defaults to <code>Debug</code>. Pass <code>-DCMAKE_BUILD_TYPE=Release</code> for an optimised build,
+and always in production: Debug builds abort on memory pool misuse.</p>
 <h3 id="cmake-options">CMake options<a class="headerlink" href="#cmake-options" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -1723,6 +1724,11 @@ fit is closed and the connect fails.</p>
 <td><code>FAE_BUILD_TESTS</code></td>
 <td><code>ON</code></td>
 <td>Builds the test programs and registers them with CTest.</td>
+</tr>
+<tr>
+<td><code>FAE_POOL_CHECKS</code></td>
+<td><code>OFF</code></td>
+<td>Aborts on <a href="../internals/memory/#catching-misuse">memory pool misuse</a> in every build type. Debug builds always do.</td>
 </tr>
 <tr>
 <td><code>FAE_INSTALL</code></td>
@@ -1776,6 +1782,14 @@ CI runs the whole test suite this way.</p>
 </span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">  </span>-DCMAKE_EXE_LINKER_FLAGS<span class="o">=</span><span class="s1">'-fsanitize=address,undefined'</span>
 </span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>cmake<span class="w"> </span>--build<span class="w"> </span>build-asan
 </span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>ctest<span class="w"> </span>--test-dir<span class="w"> </span>build-asan<span class="w"> </span>--output-on-failure
+</span></code></pre></div>
+<p>ThreadSanitizer catches data races. It cannot be combined with AddressSanitizer, so it needs
+a build of its own. CI runs the whole test suite this way too.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>cmake<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build-tsan<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">  </span>-DCMAKE_C_FLAGS<span class="o">=</span><span class="s1">'-fsanitize=thread -fno-omit-frame-pointer -g'</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">  </span>-DCMAKE_EXE_LINKER_FLAGS<span class="o">=</span><span class="s1">'-fsanitize=thread'</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>cmake<span class="w"> </span>--build<span class="w"> </span>build-tsan
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>ctest<span class="w"> </span>--test-dir<span class="w"> </span>build-tsan<span class="w"> </span>--output-on-failure
 </span></code></pre></div>
 <h2 id="python-bindings">Python bindings<a class="headerlink" href="#python-bindings" title="Permanent link">&para;</a></h2>
 <p>The Python package builds its own copy of the library. See <a href="../python/#install">Python</a>.</p>
