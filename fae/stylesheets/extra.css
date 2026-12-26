@@ -39,3 +39,81 @@
   white-space: nowrap;
   border: 0;
 }
+
+/* Memory pool figure (internals/memory.md): one square per chunk. */
+.md-typeset .fae-pool {
+  margin: 1.5em 0;
+}
+
+.md-typeset .fae-pool-step {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 0.4rem 1.2rem;
+  align-items: center;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--md-default-fg-color--lightest);
+}
+
+.md-typeset .fae-pool p {
+  margin: 0;
+}
+
+.md-typeset .fae-slabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.md-typeset .fae-slab {
+  padding: 0.35rem 0.45rem 0.45rem;
+  border: 1px solid var(--md-default-fg-color--light);
+  border-radius: 0.2rem;
+}
+
+.md-typeset .fae-slab-grown {
+  border-style: dashed;
+}
+
+.md-typeset .fae-slab-label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.6rem;
+  color: var(--md-default-fg-color--light);
+}
+
+.md-typeset .fae-chunks {
+  display: inline-grid;
+  grid-template-columns: repeat(8, 0.8rem);
+  gap: 0.2rem;
+}
+
+.md-typeset .fae-slab-grown .fae-chunks {
+  grid-template-columns: repeat(4, 0.8rem);
+}
+
+.md-typeset .fae-chunks i {
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 1px solid #00897b;
+  border-radius: 0.1rem;
+}
+
+.md-typeset .fae-chunks i.used {
+  background: #00897b;
+}
+
+.md-typeset .fae-pool-key {
+  font-size: 0.65rem;
+}
+
+.md-typeset .fae-pool-key .fae-chunks {
+  grid-template-columns: 0.8rem;
+  margin-left: 0.6rem;
+  vertical-align: middle;
+}
+
+@media screen and (max-width: 44.9375em) {
+  .md-typeset .fae-pool-step {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
