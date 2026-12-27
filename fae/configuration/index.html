@@ -2481,14 +2481,6 @@ an unencrypted <code>client_key</code> enable mutual TLS.</p>
   Without it, a request's deadline is its <code>IRM_TIMER</code> plus 10 s. See
   <a href="../requests/#deadlines-and-cancellation">Deadlines and cancellation</a>.</li>
 </ul>
-<div class="admonition warning">
-<p class="admonition-title">Changed: commit mode numbers in C and Python</p>
-<p><code>FAE_COMMIT_MODE_0</code> is now <code>0</code> and <code>FAE_COMMIT_MODE_1</code> is <code>1</code>, as in <code>fae.toml</code>, and
-Python's <code>CommitMode</code> matches. They used to be the other way round. Recompile code
-that uses the names; check code that uses the numbers. A zeroed
-<code>fae_connection_config_t</code> now asks for CM0 without CONFIRM, which <code>fae_create()</code>
-rejects, so start from <code>FAE_CONFIG_DEFAULT</code>.</p>
-</div>
 <h3 id="network"><code>[network]</code><a class="headerlink" href="#network" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
