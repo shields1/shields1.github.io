@@ -4,6 +4,39 @@
         <loc>https://shields1.github.io/fae/</loc>
       </url>
       <url>
+        <loc>https://shields1.github.io/fae/api/c/callouts/</loc>
+      </url>
+      <url>
+        <loc>https://shields1.github.io/fae/api/c/codepages/</loc>
+      </url>
+      <url>
+        <loc>https://shields1.github.io/fae/api/c/configuration/</loc>
+      </url>
+      <url>
+        <loc>https://shields1.github.io/fae/api/c/errors/</loc>
+      </url>
+      <url>
+        <loc>https://shields1.github.io/fae/api/c/extensions/</loc>
+      </url>
+      <url>
+        <loc>https://shields1.github.io/fae/api/c/logging/</loc>
+      </url>
+      <url>
+        <loc>https://shields1.github.io/fae/api/c/loop/</loc>
+      </url>
+      <url>
+        <loc>https://shields1.github.io/fae/api/c/overview/</loc>
+      </url>
+      <url>
+        <loc>https://shields1.github.io/fae/api/c/requests/</loc>
+      </url>
+      <url>
+        <loc>https://shields1.github.io/fae/api/c/responses/</loc>
+      </url>
+      <url>
+        <loc>https://shields1.github.io/fae/api/python/</loc>
+      </url>
+      <url>
         <loc>https://shields1.github.io/fae/benchmark/</loc>
       </url>
       <url>

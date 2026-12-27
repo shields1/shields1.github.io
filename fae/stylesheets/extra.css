@@ -18,7 +18,8 @@
   display: none;
 }
 
-.md-typeset table td:first-child code {
+.md-typeset table td:first-child code,
+.md-typeset table td a > code {
   white-space: nowrap;
 }
 

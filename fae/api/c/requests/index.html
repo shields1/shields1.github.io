@@ -1,0 +1,3123 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="FAE is a lightweight asynchronous event loop and IMS Connect client library, written in C for Linux and Windows.">
+      
+      
+        <meta name="author" content="Isak Shields">
+      
+      
+        <link rel="canonical" href="https://shields1.github.io/fae/api/c/requests/">
+      
+      
+      
+      
+        <link rel="prev" href="../loop/">
+      
+      
+        <link rel="next" href="../responses/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/fae_logo.png">
+      <meta name="generator" content="zensical-0.1.8">
+    
+    
+      
+        <title>Requests - FAE</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../../assets/stylesheets/modern/main.537d608f.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="FAE" class="md-header__button md-logo" aria-label="FAE" data-md-component="logo">
+      
+  <img src="../../../assets/fae_logo.png" alt="FAE">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            FAE
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Requests
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun-moon" viewBox="0 0 24 24"><path d="M12 2v2M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715M16 12a4 4 0 0 0-4-4M19 5l-1.256 1.256M20 12h2"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/shields1/fae" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    shields1/fae
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../build/" class="md-tabs__link">
+          
+  
+  Get started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../requests/" class="md-tabs__link">
+          
+  
+  Guide
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../ims/communication-flow/" class="md-tabs__link">
+          
+  
+  IMS Connect
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+      
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+  
+  
+  
+    
+  
+  
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../overview/" class="md-tabs__link">
+          
+  
+  API Reference
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../internals/connection-lifecycle/" class="md-tabs__link">
+          
+  
+  Internals
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="FAE" class="md-nav__button md-logo" aria-label="FAE" data-md-component="logo">
+      
+  <img src="../../../assets/fae_logo.png" alt="FAE">
+
+    </a>
+    FAE
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/shields1/fae" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    shields1/fae
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-rocket" viewBox="0 0 24 24"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09"/><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Get started
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Get started
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../build/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-hammer" viewBox="0 0 24 24"><path d="m15 12-9.373 9.373a1 1 0 0 1-3.001-3L12 9M18 15l4-4"/><path d="m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172v-.344a2 2 0 0 0-.586-1.414l-1.657-1.657A6 6 0 0 0 12.516 3H9l1.243 1.243A6 6 0 0 1 12 8.485V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Build
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../quick-start/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Quick start
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../configuration/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-settings" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Configuration
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Guide
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Guide
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../requests/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-send" viewBox="0 0 24 24"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04zM20.7 3.3 9.34 14.66"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Requests
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../codepages/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-languages" viewBox="0 0 24 24"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Text and code pages
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../callouts/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-inbox" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Callouts
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../irm-extensions/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-puzzle" viewBox="0 0 24 24"><path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  IRM extensions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../python/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-terminal" viewBox="0 0 24 24"><path d="M12 19h8M4 17l6-6-6-6"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Python
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  IMS Connect
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  IMS Connect
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ims/communication-flow/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-network" viewBox="0 0 24 24"><rect width="6" height="6" x="16" y="16" rx="1"/><rect width="6" height="6" x="2" y="16" rx="1"/><rect width="6" height="6" x="9" y="2" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3M12 12V8"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Communication flow
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ims/connect-otma/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  IMS Connect and OTMA
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ims/cm-flows/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-git-compare" viewBox="0 0 24 24"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7M11 18H8a2 2 0 0 1-2-2V9"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  CM0 and CM1 flows
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ims/protocol/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-cpu" viewBox="0 0 24 24"><path d="M12 20v2M12 2v2M17 20v2M17 2v2M2 12h2M2 17h2M2 7h2M20 12h2M20 17h2M20 7h2M7 20v2M7 2v2"/><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="8" height="8" x="8" y="8" rx="1"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Protocol and architecture
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  API Reference
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  API Reference
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5_1" id="__nav_5_1_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  C API
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_1_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_5_1">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  C API
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../overview/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Overview
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../loop/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-refresh-cw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Loop and lifecycle
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-send" viewBox="0 0 24 24"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04zM20.7 3.3 9.34 14.66"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Requests
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-send" viewBox="0 0 24 24"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04zM20.7 3.3 9.34 14.66"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Requests
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Functions
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Functions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fae_submit" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>fae_submit</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fae_cancel" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>fae_cancel</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fae_request_status" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>fae_request_status</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fae_request_create" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>fae_request_create</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fae_request_validate" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>fae_request_validate</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#types" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Types
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Types">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fae_request_t" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>fae_request_t</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fae_response_cb" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>fae_response_cb</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fae_request_type_t" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>fae_request_type_t</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fae_commit_mode_t" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>fae_commit_mode_t</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fae_sync_level_t" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>fae_sync_level_t</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fae_payload_encoding_t" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>fae_payload_encoding_t</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#macros" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Macros
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Macros">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fae_request_default" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>FAE_REQUEST_DEFAULT</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fae_request_timeout" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>FAE_REQUEST_TIMEOUT_*</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fae_irm_timer" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>FAE_IRM_TIMER_*</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fae_ims_name_max" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>FAE_IMS_NAME_MAX</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../responses/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-mail-open" viewBox="0 0 24 24"><path d="M21.2 8.4c.5.38.8.97.8 1.6v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V10a2 2 0 0 1 .8-1.6l8-6a2 2 0 0 1 2.4 0z"/><path d="m22 10-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 10"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Responses and completions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../callouts/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-inbox" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Callouts
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-settings" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Configuration
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../codepages/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-languages" viewBox="0 0 24 24"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Text and code pages
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../extensions/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-puzzle" viewBox="0 0 24 24"><path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  IRM extensions and tracing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../logging/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-scroll-text" viewBox="0 0 24 24"><path d="M15 12h-5M15 8h-5M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Logging
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../errors/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3M12 9v4M12 17h.01"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Error handling
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../python/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-terminal" viewBox="0 0 24 24"><path d="M12 19h8M4 17l6-6-6-6"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Python API
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Internals
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Internals
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../internals/connection-lifecycle/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-cable" viewBox="0 0 24 24"><path d="M17 19a1 1 0 0 1-1-1v-2a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2a1 1 0 0 1-1 1zM17 21v-2"/><path d="M19 14V6.5a1 1 0 0 0-7 0v11a1 1 0 0 1-7 0V10M21 21v-2M3 5V3"/><path d="M4 10a2 2 0 0 1-2-2V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2a2 2 0 0 1-2 2zM7 5V3"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Connection lifecycle
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../internals/threads-and-ownership/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-git-branch" viewBox="0 0 24 24"><path d="M15 6a9 9 0 0 0-9 9V3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Threads and ownership
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../internals/memory/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-memory-stick" viewBox="0 0 24 24"><path d="M12 12v-2M12 18v-2M16 12v-2M16 18v-2M2 11h1.5M20 18v-2M20.5 11H22M4 18v-2M8 12v-2M8 18v-2"/><rect width="20" height="10" x="2" y="6" rx="2"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Memory pool
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../internals/shutdown/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-power" viewBox="0 0 24 24"><path d="M12 2v10M18.4 6.6a9 9 0 1 1-12.77.04"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Shutdown
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../testing/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-flask-conical" viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2M6.453 15h11.094M8.5 2h7"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Testing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../benchmark/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Benchmark
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Functions
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Functions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fae_submit" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>fae_submit</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fae_cancel" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>fae_cancel</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fae_request_status" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>fae_request_status</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fae_request_create" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>fae_request_create</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fae_request_validate" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>fae_request_validate</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#types" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Types
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Types">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fae_request_t" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>fae_request_t</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fae_response_cb" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>fae_response_cb</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fae_request_type_t" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>fae_request_type_t</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fae_commit_mode_t" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>fae_commit_mode_t</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fae_sync_level_t" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>fae_sync_level_t</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fae_payload_encoding_t" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>fae_payload_encoding_t</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#macros" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Macros
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Macros">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fae_request_default" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>FAE_REQUEST_DEFAULT</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fae_request_timeout" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>FAE_REQUEST_TIMEOUT_*</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fae_irm_timer" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>FAE_IRM_TIMER_*</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fae_ims_name_max" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>FAE_IMS_NAME_MAX</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../../.." class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../overview/" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    API Reference
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../overview/" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    C API
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+    <a href="https://github.com/shields1/fae/edit/main/docs/api/c/requests.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <span aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-pen" viewBox="0 0 24 24"><path d="M12.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v9.34"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10.378 12.622a1 1 0 0 1 3 3.003L8.36 20.637a2 2 0 0 1-.854.506l-2.867.837a.5.5 0 0 1-.62-.62l.836-2.869a2 2 0 0 1 .506-.853z"/></svg>
+      </span>
+      <span class="md-visually-hidden">Edit this page</span>
+    </a>
+  
+  
+
+
+<h1 id="requests">Requests<a class="headerlink" href="#requests" title="Permanent link">&para;</a></h1>
+<p>A request is one message to IMS Connect and, for <code>SENDRECV</code>, its answer. The guide
+<a href="../../../requests/">Requests</a> explains commit modes, encodings and deadlines with examples.</p>
+<!-- Generated from include/fae by scripts/gen-c-api.py. Do not edit below this line. -->
+
+<h2 id="functions">Functions<a class="headerlink" href="#functions" title="Permanent link">&para;</a></h2>
+<h3 id="fae_submit"><code>fae_submit</code><a class="headerlink" href="#fae_submit" title="Permanent link">&para;</a></h3>
+<div class="language-c highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kt">int</span><span class="w"> </span><span class="nf">fae_submit</span><span class="p">(</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="n">fae_loop_t</span><span class="w"> </span><span class="o">*</span><span class="n">fae</span><span class="p">,</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="n">fae_request_t</span><span class="w"> </span><span class="o">*</span><span class="n">request</span><span class="p">,</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">data</span><span class="p">,</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="kt">size_t</span><span class="w"> </span><span class="n">data_size</span><span class="p">,</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="n">fae_response_cb</span><span class="w"> </span><span class="n">callback</span><span class="p">);</span>
+</span></code></pre></div>
+<p>Queues a request on the loop and wakes the event loop thread.</p>
+<p>Thread-safe: this is the entry point for producer threads. The payload <code>data</code> and all string fields (trncod, lterm, reroute_name, clientid) are copied into FAE's internal storage, so the application may free the input immediately after this function returns without waiting for completion.</p>
+<p>SENDONLY and SENDRECV send LL ZZ, request-&gt;trncod blank-padded to 8 bytes, then <code>data</code>, so <code>data</code> must not repeat the transaction code. If trncod is unset nothing is added, and <code>data</code> must start with the 8-byte code itself.</p>
+<p>The loop never runs <code>callback</code> itself. When the exchange finishes the loop pushes a completion onto the completion queue and signals <a href="../responses/#fae_completion_fd"><code>fae_completion_fd()</code></a>; the callback then runs on whichever thread drains that queue via <a href="../responses/#fae_process_completions"><code>fae_process_completions()</code></a>. Ownership of <code>request</code> returns to the application at that point.</p>
+<p><strong>Ownership contract</strong></p>
+<ul>
+<li>The <code>request</code> structure is borrowed by FAE from submission to callback. The application must not free it until the callback returns.</li>
+<li>The <code>request</code> must not be modified after <code>fae_submit()</code> returns until the callback has been invoked. This includes all fields: do not change data, callback, context, options, or any other fields while the request is "in flight".</li>
+<li>The <code>request</code> must not be submitted again (<code>fae_submit()</code> called twice with the same request pointer) until the first submission's callback has returned. Reusing a request before its callback completes will cause undefined behavior.</li>
+<li>The <code>data</code> payload is copied into FAE-managed pool storage. The application may free the input data immediately after <code>fae_submit()</code> returns. FAE owns and manages the copy internally.</li>
+<li>The string fields (trncod, lterm, reroute_name, clientid) are copied into owned storage within the request structure. The application may free its input strings immediately after <code>fae_submit()</code> returns. FAE maintains the copies for the duration of the request.</li>
+<li>The <code>request-&gt;context</code> pointer must remain valid (the object it points to must not be freed) until the callback runs.</li>
+</ul>
+<p>If pool allocation fails during the payload copy, <code>fae_submit()</code> returns -1 and no copy is made; the request is not queued in this case.</p>
+<p>Unset commit mode, sync level and timer are resolved first, in this order:</p>
+<ul>
+<li>commit mode: CM0 for SENDONLY (the only valid value); the configured default for SENDRECV; CM1 for other types (RESUMET and callout answers are then forced to CM0 by validation)</li>
+<li>sync level: CONFIRM when the resolved commit mode is CM0; otherwise the configured default for SENDONLY/SENDRECV and NONE for other types</li>
+<li>timer: the configured timeout for SENDONLY/SENDRECV; 5 seconds for other types</li>
+</ul>
+<p>The resolved values are written back into <code>request</code>. The IMS Connect options are then validated; see <a href="#fae_request_validate"><code>fae_request_validate()</code></a>.</p>
+<p>Deadline: the request completes with <a href="../errors/#fae_completion_status_t"><code>FAE_COMPLETION_TIMEOUT</code></a> if it has not completed within the first of these that applies, measured from this call and including time spent queued:</p>
+<ol>
+<li>request-&gt;timeout_ms, if non-zero (<a href="#fae_request_timeout"><code>FAE_REQUEST_TIMEOUT_NONE</code></a>: no deadline);</li>
+<li>[ims_connection] request_timeout, if set;</li>
+<li>the resolved IRM_TIMER plus <a href="#fae_request_timeout"><code>FAE_REQUEST_TIMEOUT_MARGIN_MS</code></a>, where X'00' (IMS Connect's configured default) counts as <a href="#fae_request_timeout"><code>FAE_REQUEST_TIMEOUT_IRM_DEFAULT_MS</code></a> and X'FF' (wait forever) means no deadline.</li>
+</ol>
+<p>A request that times out while its exchange is under way also closes that connection; see <a href="#fae_cancel"><code>fae_cancel()</code></a>.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fae</code></td>
+<td>The loop to submit to.</td>
+</tr>
+<tr>
+<td><code>request</code></td>
+<td>Caller-allocated request; borrowed by the loop until callback returns. Must not be modified or resubmitted while in flight.</td>
+</tr>
+<tr>
+<td><code>data</code></td>
+<td>Payload to send to IMS, without the code in request-&gt;trncod (copied into pool storage; can be freed immediately). May be NULL when <code>data_size</code> is 0.</td>
+</tr>
+<tr>
+<td><code>data_size</code></td>
+<td>Length of <code>data</code> in bytes.</td>
+</tr>
+<tr>
+<td><code>callback</code></td>
+<td>Invoked from <a href="../responses/#fae_process_completions"><code>fae_process_completions()</code></a>, with a NULL response if the request failed before IMS produced one; <a href="#fae_request_status"><code>fae_request_status()</code></a> then tells why. It must NOT call <a href="../loop/#fae_destroy"><code>fae_destroy()</code></a> (refused) or <a href="../responses/#fae_process_completions"><code>fae_process_completions()</code></a> on the same loop.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns:</strong> 0 if the request was queued. -1 if it was rejected: invalid arguments or request options, the loop is not running, the queue is at max_queued_requests, or memory ran out. <code>callback</code> is not called for a rejected request.</p>
+<p><small>Declared in <a href="https://github.com/shields1/fae/blob/main/include/fae/request.h"><code>fae/request.h</code></a></small></p>
+<h3 id="fae_cancel"><code>fae_cancel</code><a class="headerlink" href="#fae_cancel" title="Permanent link">&para;</a></h3>
+<div class="language-c highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kt">int</span><span class="w"> </span><span class="nf">fae_cancel</span><span class="p">(</span><span class="n">fae_loop_t</span><span class="w"> </span><span class="o">*</span><span class="n">fae</span><span class="p">,</span><span class="w"> </span><span class="n">fae_request_t</span><span class="w"> </span><span class="o">*</span><span class="n">request</span><span class="p">);</span>
+</span></code></pre></div>
+<p>Asks the loop to abandon a submitted request.</p>
+<p>May be called from any thread, but only while <code>request</code> is still owned by FAE (after <a href="#fae_submit"><code>fae_submit()</code></a> returned 0 and before its callback has run). The loop then:</p>
+<ul>
+<li>completes a request still waiting for a connection with <a href="../errors/#fae_completion_status_t"><code>FAE_COMPLETION_CANCELLED</code></a>; nothing was sent to IMS;</li>
+<li>completes a request already being exchanged with <a href="../errors/#fae_completion_status_t"><code>FAE_COMPLETION_CANCELLED</code></a> and closes that connection, which is reopened. IMS may already have processed the transaction; cancelling does not undo it.</li>
+</ul>
+<p>A request that has already completed, or has since been submitted again, is left alone: the loop matches both the pointer and the submission. The callback, not the return value, reports what happened, exactly once.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fae</code></td>
+<td>The loop the request was submitted to.</td>
+</tr>
+<tr>
+<td><code>request</code></td>
+<td>The request to abandon.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns:</strong> 0 if the cancellation was queued for the loop, -1 if <code>fae</code> or <code>request</code> is NULL, the loop is not running, or memory ran out.</p>
+<p><small>Declared in <a href="https://github.com/shields1/fae/blob/main/include/fae/request.h"><code>fae/request.h</code></a></small></p>
+<h3 id="fae_request_status"><code>fae_request_status</code><a class="headerlink" href="#fae_request_status" title="Permanent link">&para;</a></h3>
+<div class="language-c highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">fae_completion_status_t</span><span class="w"> </span><span class="nf">fae_request_status</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">fae_request_t</span><span class="w"> </span><span class="o">*</span><span class="n">request</span><span class="p">);</span>
+</span></code></pre></div>
+<p>Why a request completed, for use inside its <a href="#fae_response_cb"><code>fae_response_cb</code></a>.</p>
+<p>The callback receives a NULL response whenever the status is not <a href="../errors/#fae_completion_status_t"><code>FAE_COMPLETION_SUCCESS</code></a>; this tells TIMEOUT, CANCELLED, CONNECTION_ERROR, PROTOCOL_ERROR and INTERNAL_ERROR apart.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>request</code></td>
+<td>The request passed to the callback.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns:</strong> The status of the request's completion, or <a href="../errors/#fae_completion_status_t"><code>FAE_COMPLETION_INTERNAL_ERROR</code></a> for a NULL request.</p>
+<p><small>Declared in <a href="https://github.com/shields1/fae/blob/main/include/fae/request.h"><code>fae/request.h</code></a></small></p>
+<h3 id="fae_request_create"><code>fae_request_create</code><a class="headerlink" href="#fae_request_create" title="Permanent link">&para;</a></h3>
+<div class="language-c highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">fae_request_t</span><span class="w"> </span><span class="o">*</span><span class="nf">fae_request_create</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
+</span></code></pre></div>
+<p>Allocates a request with the <a href="#fae_request_default"><code>FAE_REQUEST_DEFAULT</code></a> values.</p>
+<p>The remaining fields are filled in by the caller and by <a href="#fae_submit"><code>fae_submit()</code></a>. Release it with free(), but not while FAE still owns it.</p>
+<p><strong>Returns:</strong> The new request, or NULL if allocation fails.</p>
+<p><small>Declared in <a href="https://github.com/shields1/fae/blob/main/include/fae/request.h"><code>fae/request.h</code></a></small></p>
+<h3 id="fae_request_validate"><code>fae_request_validate</code><a class="headerlink" href="#fae_request_validate" title="Permanent link">&para;</a></h3>
+<div class="language-c highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kt">int</span><span class="w"> </span><span class="nf">fae_request_validate</span><span class="p">(</span><span class="n">fae_request_t</span><span class="w"> </span><span class="o">*</span><span class="n">request</span><span class="p">);</span>
+</span></code></pre></div>
+<p>Checks that the IMS Connect options on a request are consistent.</p>
+<p>RESUMET has its commit mode normalized to CM0 because IMS mandates it. The remaining combinations are rejected rather than silently corrected:</p>
+<ul>
+<li>trncod, lterm, reroute_name or clientid longer than <a href="#fae_ims_name_max"><code>FAE_IMS_NAME_MAX</code></a></li>
+<li>a clientid on SENDONLY or SENDRECV (only RESUMET and callout answers use it)</li>
+<li>a transaction code, an LTERM or application data together with RESUMET</li>
+<li>a RESUMET request without an application-chosen clientid</li>
+<li>SENDONLY on anything but CM0</li>
+<li>CM0 without sync level CONFIRM</li>
+<li>a commit mode, sync level or timer still unset (<a href="#fae_submit"><code>fae_submit()</code></a> resolves them first)</li>
+<li>purge together with reroute</li>
+<li>a reroute name without the reroute option</li>
+<li>resume scope, flow or network security options on anything but RESUMET</li>
+<li>a payload_encoding other than BINARY on anything but SENDONLY/SENDRECV, or a value outside <a href="#fae_payload_encoding_t"><code>fae_payload_encoding_t</code></a></li>
+</ul>
+<p><a href="#fae_submit"><code>fae_submit()</code></a> calls it for you.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>request</code></td>
+<td>The request to check; its commit mode may be normalized.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns:</strong> 0 if the request can be sent, -1 otherwise.</p>
+<p><small>Declared in <a href="https://github.com/shields1/fae/blob/main/include/fae/request.h"><code>fae/request.h</code></a></small></p>
+<h2 id="types">Types<a class="headerlink" href="#types" title="Permanent link">&para;</a></h2>
+<h3 id="fae_request_t"><code>fae_request_t</code><a class="headerlink" href="#fae_request_t" title="Permanent link">&para;</a></h3>
+<p>One message to IMS Connect and, for SENDRECV, its answer.</p>
+<p>Start from <a href="#fae_request_default"><code>FAE_REQUEST_DEFAULT</code></a> or <a href="#fae_request_create"><code>fae_request_create()</code></a>, set the fields you need and pass it to <a href="#fae_submit"><code>fae_submit()</code></a>. FAE borrows it until its callback runs; do not touch it before then.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>context</code></td>
+<td><code>void *</code></td>
+<td>Application data, passed through untouched; FAE never dereferences it. What it points to must stay valid until the callback has run.</td>
+</tr>
+<tr>
+<td><code>msg_type</code></td>
+<td><a href="#fae_request_type_t"><code>fae_request_type_t</code></a></td>
+<td><a href="#fae_request_type_t"><code>FAE_REQ_TYPE_SENDRECV</code></a> or <a href="#fae_request_type_t"><code>FAE_REQ_TYPE_SENDONLY</code></a>.</td>
+</tr>
+<tr>
+<td><code>commit_mode</code></td>
+<td><a href="#fae_commit_mode_t"><code>fae_commit_mode_t</code></a></td>
+<td>Commit mode, or <a href="#fae_commit_mode_t"><code>FAE_COMMIT_MODE_UNSET</code></a>.</td>
+</tr>
+<tr>
+<td><code>sync_level</code></td>
+<td><a href="#fae_sync_level_t"><code>fae_sync_level_t</code></a></td>
+<td>Sync level, or <a href="#fae_sync_level_t"><code>FAE_SYNC_UNSET</code></a>.</td>
+</tr>
+<tr>
+<td><code>payload_encoding</code></td>
+<td><a href="#fae_payload_encoding_t"><code>fae_payload_encoding_t</code></a></td>
+<td>SENDONLY/SENDRECV only; see <a href="#fae_payload_encoding_t"><code>fae_payload_encoding_t</code></a>.</td>
+</tr>
+<tr>
+<td><code>trncod</code></td>
+<td><code>const char *</code></td>
+<td>IMS transaction code, at most <a href="#fae_ims_name_max"><code>FAE_IMS_NAME_MAX</code></a> characters, put in front of the payload. If NULL, the payload must start with the 8-byte code. Not allowed with RESUMET.</td>
+</tr>
+<tr>
+<td><code>lterm</code></td>
+<td><code>const char *</code></td>
+<td>LTERM override; not allowed with RESUMET.</td>
+</tr>
+<tr>
+<td><code>reroute_name</code></td>
+<td><code>const char *</code></td>
+<td>Reroute destination; requires reroute_undeliverable.</td>
+</tr>
+<tr>
+<td><code>clientid</code></td>
+<td><code>const char *</code></td>
+<td>RESUMET and callout answers only. Leave it NULL for SENDONLY and SENDRECV: <a href="#fae_submit"><code>fae_submit()</code></a> rejects it there.</td>
+</tr>
+<tr>
+<td><code>timer</code></td>
+<td><code>uint8_t</code></td>
+<td>One of the <a href="#fae_irm_timer"><code>FAE_IRM_TIMER_*</code></a> values, or <a href="#fae_irm_timer"><code>FAE_IRM_TIMER_UNSET</code></a>.</td>
+</tr>
+<tr>
+<td><code>ack_required</code></td>
+<td><code>bool</code></td>
+<td>Send-only variant that wants an ACK back.</td>
+</tr>
+<tr>
+<td><code>purge_undeliverable</code></td>
+<td><code>bool</code></td>
+<td>Purge undeliverable CM0 output.</td>
+</tr>
+<tr>
+<td><code>reroute_undeliverable</code></td>
+<td><code>bool</code></td>
+<td>Reroute undeliverable CM0 output.</td>
+</tr>
+<tr>
+<td><code>extensions</code></td>
+<td><a href="../extensions/#fae_irm_ext_list_t"><code>fae_irm_ext_list_t *</code></a></td>
+<td>IRM extensions to send, or NULL. <a href="#fae_submit"><code>fae_submit()</code></a> deep-copies the list, so it may be changed or destroyed as soon as that returns.</td>
+</tr>
+<tr>
+<td><code>timeout_ms</code></td>
+<td><code>uint32_t</code></td>
+<td>Longest time, in milliseconds, from <a href="#fae_submit"><code>fae_submit()</code></a> to completion, queueing included; on expiry the request completes with <a href="../errors/#fae_completion_status_t"><code>FAE_COMPLETION_TIMEOUT</code></a>. 0 selects the default ([ims_connection] request_timeout, or IRM_TIMER plus <a href="#fae_request_timeout"><code>FAE_REQUEST_TIMEOUT_MARGIN_MS</code></a>); <a href="#fae_request_timeout"><code>FAE_REQUEST_TIMEOUT_NONE</code></a> disables it. See <a href="#fae_submit"><code>fae_submit()</code></a>.</td>
+</tr>
+</tbody>
+</table>
+<p>The struct has more fields, which FAE manages itself. Do not read or set them.</p>
+<p><small>Declared in <a href="https://github.com/shields1/fae/blob/main/include/fae/request.h"><code>fae/request.h</code></a></small></p>
+<h3 id="fae_response_cb"><code>fae_response_cb</code><a class="headerlink" href="#fae_response_cb" title="Permanent link">&para;</a></h3>
+<div class="language-c highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">typedef</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="n">fae_response_cb</span><span class="p">)(</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="n">fae_loop_t</span><span class="w"> </span><span class="o">*</span><span class="n">fae</span><span class="p">,</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="n">fae_request_t</span><span class="w"> </span><span class="o">*</span><span class="n">request</span><span class="p">,</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">    </span><span class="n">fae_response_t</span><span class="w"> </span><span class="o">*</span><span class="n">response</span><span class="p">);</span>
+</span></code></pre></div>
+<p>Called once for every submitted request, when it has completed.</p>
+<p>Runs on the thread that calls <a href="../responses/#fae_process_completions"><code>fae_process_completions()</code></a> (or <a href="../loop/#fae_destroy"><code>fae_destroy()</code></a>), never on the event loop thread. It may call <a href="#fae_submit"><code>fae_submit()</code></a>, <a href="#fae_cancel"><code>fae_cancel()</code></a> and <a href="../loop/#fae_stop"><code>fae_stop()</code></a>. It must not call <a href="../responses/#fae_process_completions"><code>fae_process_completions()</code></a> or <a href="../loop/#fae_destroy"><code>fae_destroy()</code></a> on the same loop.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fae</code></td>
+<td>The loop the request was submitted to.</td>
+</tr>
+<tr>
+<td><code>request</code></td>
+<td>The request; it belongs to the application again.</td>
+</tr>
+<tr>
+<td><code>response</code></td>
+<td>What IMS answered, valid only during the callback, or NULL unless the status is <a href="../errors/#fae_completion_status_t"><code>FAE_COMPLETION_SUCCESS</code></a>; see <a href="#fae_request_status"><code>fae_request_status()</code></a>.</td>
+</tr>
+</tbody>
+</table>
+<p><small>Declared in <a href="https://github.com/shields1/fae/blob/main/include/fae/request.h"><code>fae/request.h</code></a></small></p>
+<h3 id="fae_request_type_t"><code>fae_request_type_t</code><a class="headerlink" href="#fae_request_type_t" title="Permanent link">&para;</a></h3>
+<p>What kind of message a request sends.</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FAE_REQ_TYPE_SENDONLY</code></td>
+<td>0</td>
+<td>Send without waiting for output from IMS.</td>
+</tr>
+<tr>
+<td><code>FAE_REQ_TYPE_SENDRECV</code></td>
+<td>1</td>
+<td>Send and wait for the answer (<a href="#fae_request_default"><code>FAE_REQUEST_DEFAULT</code></a>).</td>
+</tr>
+<tr>
+<td><code>FAE_REQ_TYPE_RESUMET</code></td>
+<td>2</td>
+<td>RESUME TPIPE; FAE sends these itself for [callout].</td>
+</tr>
+<tr>
+<td><code>FAE_REQ_TYPE_PING</code></td>
+<td>3</td>
+<td>Connection check; FAE sends these itself.</td>
+</tr>
+<tr>
+<td><code>FAE_REQ_TYPE_CALLOUT_REPLY</code></td>
+<td>4</td>
+<td>Built by <a href="../callouts/#fae_callout_reply"><code>fae_callout_reply()</code></a>.</td>
+</tr>
+<tr>
+<td><code>FAE_REQ_TYPE_CALLOUT_NAK</code></td>
+<td>5</td>
+<td>Built by <a href="../callouts/#fae_callout_nak"><code>fae_callout_nak()</code></a>.</td>
+</tr>
+<tr>
+<td><code>FAE_REQ_TYPE_ACK</code></td>
+<td>6</td>
+<td>Built by the loop when IMS asks for an ACK; not for callers.</td>
+</tr>
+</tbody>
+</table>
+<p><small>Declared in <a href="https://github.com/shields1/fae/blob/main/include/fae/request.h"><code>fae/request.h</code></a></small></p>
+<h3 id="fae_commit_mode_t"><code>fae_commit_mode_t</code><a class="headerlink" href="#fae_commit_mode_t" title="Permanent link">&para;</a></h3>
+<p>When IMS commits relative to sending its output.</p>
+<p>Ordered so that a zeroed request gets an explicit CM1 / SYNC NONE.</p>
+<p>The <code>_UNSET</code> values (used by <a href="#fae_request_default"><code>FAE_REQUEST_DEFAULT</code></a> and <a href="#fae_request_create"><code>fae_request_create()</code></a>) mean "not chosen by the application": <a href="#fae_submit"><code>fae_submit()</code></a> replaces them, before validating the request, with the [ims_connection] defaults (SENDONLY/SENDRECV) or the value the message type requires. Any explicit value is kept as given.</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FAE_COMMIT_MODE_1</code></td>
+<td>0</td>
+<td>Send-then-commit.</td>
+</tr>
+<tr>
+<td><code>FAE_COMMIT_MODE_0</code></td>
+<td>1</td>
+<td>Commit-then-send; requires sync level CONFIRM.</td>
+</tr>
+<tr>
+<td><code>FAE_COMMIT_MODE_UNSET</code></td>
+<td>2</td>
+<td>Resolved by <a href="#fae_submit"><code>fae_submit()</code></a>.</td>
+</tr>
+</tbody>
+</table>
+<p><small>Declared in <a href="https://github.com/shields1/fae/blob/main/include/fae/request.h"><code>fae/request.h</code></a></small></p>
+<h3 id="fae_sync_level_t"><code>fae_sync_level_t</code><a class="headerlink" href="#fae_sync_level_t" title="Permanent link">&para;</a></h3>
+<p>How far IMS and the client synchronize on the output.</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FAE_SYNC_NONE</code></td>
+<td>0</td>
+<td>No acknowledgement.</td>
+</tr>
+<tr>
+<td><code>FAE_SYNC_CONFIRM</code></td>
+<td>1</td>
+<td>FAE acknowledges the output; required by CM0.</td>
+</tr>
+<tr>
+<td><code>FAE_SYNC_SYNCPT</code></td>
+<td>2</td>
+<td>Sync point (two-phase commit) level.</td>
+</tr>
+<tr>
+<td><code>FAE_SYNC_UNSET</code></td>
+<td>3</td>
+<td>Resolved by <a href="#fae_submit"><code>fae_submit()</code></a>.</td>
+</tr>
+</tbody>
+</table>
+<p><small>Declared in <a href="https://github.com/shields1/fae/blob/main/include/fae/request.h"><code>fae/request.h</code></a></small></p>
+<h3 id="fae_payload_encoding_t"><code>fae_payload_encoding_t</code><a class="headerlink" href="#fae_payload_encoding_t" title="Permanent link">&para;</a></h3>
+<p>How FAE treats the bytes of a SENDONLY/SENDRECV payload.</p>
+<p>It matters when FAE does the translation (<a href="../configuration/#fae_translation_t"><code>FAE_TRANSLATION_CLIENT</code></a>, the default: IRM_F5_CLTTRS is set, so IMS Connect does not translate them either). With <a href="../configuration/#fae_translation_t"><code>FAE_TRANSLATION_IMS_CONNECT</code></a> the payload is always sent as given and IMS Connect translates it.</p>
+<p>The default, <a href="#fae_payload_encoding_t"><code>FAE_PAYLOAD_BINARY</code></a>, sends the payload exactly as given: the application supplies it in the encoding the IMS program expects (normally EBCDIC text, possibly mixed with binary or packed-decimal fields). When trncod is set, FAE puts it in front of the payload in the matching encoding. When it is unset, the payload must start with the 8-byte transaction code, and IRM_TRNCOD is filled from those bytes as they are.</p>
+<p>Translation is opt-in and applies to the bytes sent on the wire only; the caller's buffer is never modified.</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FAE_PAYLOAD_BINARY</code></td>
+<td>0</td>
+<td>Sent unchanged (default).</td>
+</tr>
+<tr>
+<td><code>FAE_PAYLOAD_ASCII</code></td>
+<td>1</td>
+<td>The whole payload is Latin-1 text and is translated to the loop's ccsid (<a href="../configuration/#fae_connection_config_t"><code>fae_connection_config_t</code></a>.ccsid).</td>
+</tr>
+</tbody>
+</table>
+<p><small>Declared in <a href="https://github.com/shields1/fae/blob/main/include/fae/request.h"><code>fae/request.h</code></a></small></p>
+<h2 id="macros">Macros<a class="headerlink" href="#macros" title="Permanent link">&para;</a></h2>
+<h3 id="fae_request_default"><code>FAE_REQUEST_DEFAULT</code><a class="headerlink" href="#fae_request_default" title="Permanent link">&para;</a></h3>
+<p>Defaults for a stack-allocated <a href="#fae_request_t"><code>fae_request_t</code></a>, matching <a href="#fae_request_create"><code>fae_request_create()</code></a>.</p>
+<p>SENDRECV with commit mode, sync level and timer left unset, so <a href="#fae_submit"><code>fae_submit()</code></a> applies the [ims_connection] defaults (built in: CM1 / SYNC NONE / 5 s). Every other field is zeroed.</p>
+<div class="language-c highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">fae_request_t</span><span class="w"> </span><span class="n">request</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FAE_REQUEST_DEFAULT</span><span class="p">;</span>
+</span></code></pre></div>
+<p><small>Declared in <a href="https://github.com/shields1/fae/blob/main/include/fae/request.h"><code>fae/request.h</code></a></small></p>
+<h3 id="fae_request_timeout"><code>FAE_REQUEST_TIMEOUT_*</code><a class="headerlink" href="#fae_request_timeout" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FAE_REQUEST_TIMEOUT_NONE</code></td>
+<td><code>UINT32_MAX</code></td>
+<td><a href="#fae_request_t"><code>fae_request_t</code></a>.timeout_ms: never time the request out.</td>
+</tr>
+<tr>
+<td><code>FAE_REQUEST_TIMEOUT_MARGIN_MS</code></td>
+<td><code>10000u</code></td>
+<td>Added to the IRM_TIMER when a request's deadline is derived from it, so IMS Connect's own timeout answer arrives first in the normal case.</td>
+</tr>
+<tr>
+<td><code>FAE_REQUEST_TIMEOUT_IRM_DEFAULT_MS</code></td>
+<td><code>60000u</code></td>
+<td>What IRM_TIMER X'00' (IMS Connect's configured default) counts as.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fae_irm_timer"><code>FAE_IRM_TIMER_*</code><a class="headerlink" href="#fae_irm_timer" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FAE_IRM_TIMER_WAITFOREVER</code></td>
+<td><code>0xFF</code></td>
+<td>Wait indefinitely. This setting is intended to support the auto option of the asynchronous output function.</td>
+</tr>
+<tr>
+<td><code>FAE_IRM_TIMER_NOWAIT</code></td>
+<td><code>0xE9</code></td>
+<td>Do not wait.</td>
+</tr>
+<tr>
+<td><code>FAE_IRM_TIMER_DEFAULT</code></td>
+<td><code>0x00</code></td>
+<td>Use default values. For RESUME TPIPE calls and associated ACK messages, the default is .25 seconds. For all other SENDs, the default is the configuration file TIMEOUT value.</td>
+</tr>
+<tr>
+<td><code>FAE_IRM_TIMER_ONE_SECOND</code></td>
+<td><code>0x28</code></td>
+<td>1 second; each further second adds 1, up to X'63'</td>
+</tr>
+<tr>
+<td><code>FAE_IRM_TIMER_ONE_MINUTE</code></td>
+<td><code>0x63</code></td>
+<td>1 minute; each further minute adds 1, up to X'9E'</td>
+</tr>
+<tr>
+<td><code>FAE_IRM_TIMER_FIVE_SECONDS</code></td>
+<td><code>0x2C</code></td>
+<td>5 seconds</td>
+</tr>
+<tr>
+<td><code>FAE_IRM_TIMER_QUARTER_SECOND</code></td>
+<td><code>0x19</code></td>
+<td>.25 of a second</td>
+</tr>
+<tr>
+<td><code>FAE_IRM_TIMER_UNSET</code></td>
+<td><code>0xFE</code></td>
+<td>Not an IRM value: <a href="#fae_submit"><code>fae_submit()</code></a> replaces it with the configured timeout.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fae_ims_name_max"><code>FAE_IMS_NAME_MAX</code><a class="headerlink" href="#fae_ims_name_max" title="Permanent link">&para;</a></h3>
+<div class="language-c highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="cp">#define FAE_IMS_NAME_MAX 8</span>
+</span></code></pre></div>
+<p>Longest IMS name FAE accepts for trncod, lterm, reroute_name and clientid: the IRM fields are 8 bytes wide. Longer names are rejected, never truncated.</p>
+<p><small>Declared in <a href="https://github.com/shields1/fae/blob/main/include/fae/request.h"><code>fae/request.h</code></a></small></p>
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../loop/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Loop and lifecycle">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Loop and lifecycle
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../responses/" class="md-footer__link md-footer__link--next" aria-label="Next: Responses and completions">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Responses and completions
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Isak Shields · MIT License
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/shields1/fae" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../../..","features":["announce.dismiss","content.action.edit","content.code.annotate","content.code.copy","content.code.select","content.footnote.tooltips","content.tabs.link","content.tooltips","navigation.footer","navigation.indexes","navigation.instant","navigation.instant.prefetch","navigation.path","navigation.sections","navigation.tabs","navigation.tabs.sticky","navigation.top","navigation.tracking","search.highlight"],"redirect":null,"search":"../../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.3509a7a6.min.js"></script>
+      
+      
+    
+  </body>
+</html>
