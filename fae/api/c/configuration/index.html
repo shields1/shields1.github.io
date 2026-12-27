@@ -2262,7 +2262,7 @@ lists the matching <code>fae.toml</code> keys, defaults and accepted ranges.</p>
 <h2 id="types">Types<a class="headerlink" href="#types" title="Permanent link">&para;</a></h2>
 <h3 id="fae_connection_config_t"><code>fae_connection_config_t</code><a class="headerlink" href="#fae_connection_config_t" title="Permanent link">&para;</a></h3>
 <p>Settings for one FAE loop.</p>
-<p>Start from <a href="#fae_config_default"><code>FAE_CONFIG_DEFAULT</code></a> and pass the result to <a href="../loop/#fae_create"><code>fae_create()</code></a>. A value that differs from its built-in default overrides fae.toml; see <code>explicit_fields</code>.</p>
+<p>Start from <a href="#fae_config_default"><code>FAE_CONFIG_DEFAULT</code></a>, not from a zeroed struct, and pass the result to <a href="../loop/#fae_create"><code>fae_create()</code></a>. Zero means CM0 with sync level NONE, which IMS does not allow. A value that differs from its built-in default overrides fae.toml; see <code>explicit_fields</code>.</p>
 <p>FAE copies the struct but not the strings it points to: keep those valid and unchanged until <a href="../loop/#fae_destroy"><code>fae_destroy()</code></a> has returned.</p>
 <table>
 <thead>
@@ -2396,7 +2396,7 @@ lists the matching <code>fae.toml</code> keys, defaults and accepted ranges.</p>
 <tr>
 <td><code>ims_commit_mode</code></td>
 <td><code>uint8_t</code></td>
-<td>Default commit mode: a <a href="../requests/#fae_commit_mode_t"><code>fae_commit_mode_t</code></a> value (0 is CM1). CM0 requires CONFIRM.</td>
+<td>Default commit mode: a <a href="../requests/#fae_commit_mode_t"><code>fae_commit_mode_t</code></a> value (0 is CM0, 1 is CM1). <a href="#fae_config_default"><code>FAE_CONFIG_DEFAULT</code></a> selects CM1. CM0 requires CONFIRM.</td>
 </tr>
 <tr>
 <td><code>translation</code></td>

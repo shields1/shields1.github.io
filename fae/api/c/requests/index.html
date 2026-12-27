@@ -2805,7 +2805,7 @@
 <p><small>Declared in <a href="https://github.com/shields1/fae/blob/main/include/fae/request.h"><code>fae/request.h</code></a></small></p>
 <h3 id="fae_commit_mode_t"><code>fae_commit_mode_t</code><a class="headerlink" href="#fae_commit_mode_t" title="Permanent link">&para;</a></h3>
 <p>When IMS commits relative to sending its output.</p>
-<p>Ordered so that a zeroed request gets an explicit CM1 / SYNC NONE.</p>
+<p>The values match the IMS names and fae.toml: 0 is CM0 and 1 is CM1. A zeroed request therefore asks for CM0 with SYNC NONE, which <a href="#fae_submit"><code>fae_submit()</code></a> rejects; start from <a href="#fae_request_default"><code>FAE_REQUEST_DEFAULT</code></a> or <a href="#fae_request_create"><code>fae_request_create()</code></a> instead.</p>
 <p>The <code>_UNSET</code> values (used by <a href="#fae_request_default"><code>FAE_REQUEST_DEFAULT</code></a> and <a href="#fae_request_create"><code>fae_request_create()</code></a>) mean "not chosen by the application": <a href="#fae_submit"><code>fae_submit()</code></a> replaces them, before validating the request, with the [ims_connection] defaults (SENDONLY/SENDRECV) or the value the message type requires. Any explicit value is kept as given.</p>
 <table>
 <thead>
@@ -2817,14 +2817,14 @@
 </thead>
 <tbody>
 <tr>
-<td><code>FAE_COMMIT_MODE_1</code></td>
+<td><code>FAE_COMMIT_MODE_0</code></td>
 <td>0</td>
-<td>Send-then-commit.</td>
+<td>Commit-then-send; requires sync level CONFIRM.</td>
 </tr>
 <tr>
-<td><code>FAE_COMMIT_MODE_0</code></td>
+<td><code>FAE_COMMIT_MODE_1</code></td>
 <td>1</td>
-<td>Commit-then-send; requires sync level CONFIRM.</td>
+<td>Send-then-commit.</td>
 </tr>
 <tr>
 <td><code>FAE_COMMIT_MODE_UNSET</code></td>
